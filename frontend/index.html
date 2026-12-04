@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>DevOps Capstone</title></head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 80px;">
+  <h1>DevOps Capstone - Frontend</h1>
+  <button onclick="callBackend()">Call Backend</button>
+  <p id="result"></p>
+  <script>
+    async function callBackend() {
+      const res = await fetch('/api/hello');
+      const data = await res.json();
+      document.getElementById('result').innerText = data.message + ' (' + data.time + ')';
+    }
+  </script>
+</body>
+</html>
